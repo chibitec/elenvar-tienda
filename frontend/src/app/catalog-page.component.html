@@ -1,0 +1,153 @@
+<header class="site-header">
+  <a class="brand" href="#" aria-label="ELENVAR, inicio">
+    <span class="brand-name">ELENVAR</span>
+    <span class="brand-descriptor">CONTEMPORARY CLOTHING</span>
+  </a>
+  <nav class="main-nav" aria-label="Navegación principal">
+    <a href="#coleccion">Colección</a>
+    <a href="#marca">La marca</a>
+  </nav>
+  <a class="header-cta" href="#coleccion">Descubrir prendas <span aria-hidden="true">↗</span></a>
+  <a class="cart-nav" routerLink="/carrito" aria-label="Abrir carrito">
+    Carrito <span class="cart-count">{{ cart.itemCount() }}</span>
+  </a>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> VESTIR CON INTENCIÓN</p>
+      <h1 id="hero-title">Elegancia que<br /><em>trasciende el tiempo.</em></h1>
+      <p class="hero-description">
+        Prendas esenciales, siluetas cuidadas y una forma más serena de vestir.
+      </p>
+      <a class="hero-link" href="#coleccion">Explorar la colección <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-image" role="img" aria-label="Estilo contemporáneo en tonos neutros">
+      <div class="hero-image-note">
+        <span>01 / 05</span>
+        <span>Una colección para todos los días</span>
+      </div>
+    </div>
+    <span class="hero-side-note" aria-hidden="true">ECUADOR · EST. 2026</span>
+  </section>
+
+  <section class="collection section-wrap" id="coleccion" aria-labelledby="collection-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">PIEZAS PARA QUEDARSE</p>
+        <h2 id="collection-title">La colección</h2>
+      </div>
+      <p class="section-intro">Diseño esencial, pensado para acompañarte temporada tras temporada.</p>
+    </div>
+
+    <div class="catalog-tools">
+      <div class="category-list" aria-label="Filtrar por categoría">
+        <button
+          type="button"
+          class="category-chip"
+          [class.active]="selectedCategory() === null"
+          [attr.aria-pressed]="selectedCategory() === null"
+          (click)="selectCategory(null)"
+        >Todo</button>
+        @if (categoriesLoading()) {
+          <span class="tool-note">Cargando categorías…</span>
+        } @else {
+          @for (category of categories(); track category.id) {
+            <button
+              type="button"
+              class="category-chip"
+              [class.active]="selectedCategory() === category.id"
+              [attr.aria-pressed]="selectedCategory() === category.id"
+              (click)="selectCategory(category.id)"
+            >{{ category.nombre }}</button>
+          }
+        }
+      </div>
+
+      <label class="search-box">
+        <span class="sr-only">Buscar prendas</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.8"></circle>
+          <path d="m16 16 4.5 4.5"></path>
+        </svg>
+        <input
+          type="search"
+          placeholder="Buscar una prenda"
+          [value]="searchTerm()"
+          (input)="onSearch($any($event.target).value)"
+        />
+      </label>
+    </div>
+
+    @if (categoryError()) {
+      <p class="inline-error" role="status">{{ categoryError() }}</p>
+    }
+
+    @if (loading()) {
+      <div class="catalog-message" role="status">
+        <span class="loader" aria-hidden="true"></span>
+        <p>Preparando la colección…</p>
+      </div>
+    } @else if (errorMessage()) {
+      <div class="catalog-message error-state" role="alert">
+        <p>{{ errorMessage() }}</p>
+      </div>
+    } @else if (products().length === 0) {
+      <div class="catalog-message empty-state">
+        <p class="eyebrow">SIN RESULTADOS</p>
+        <h3>Prueba otra búsqueda</h3>
+        <p>No encontramos prendas con esos criterios.</p>
+        <button type="button" class="text-button" (click)="onSearch(''); selectCategory(null)">
+          Ver toda la colección <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+    } @else {
+      <div class="product-grid" aria-live="polite">
+        @for (product of products(); track product.id; let index = $index) {
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img
+                [src]="product.imagen_url || ''"
+                [alt]="product.nombre"
+                loading="lazy"
+                [attr.fetchpriority]="index < 2 ? 'high' : 'auto'"
+                (error)="onImageError($event)"
+              />
+              <span class="image-index">EL / {{ (index + 1).toString().padStart(2, '0') }}</span>
+            </div>
+            <div class="product-meta">
+              <div>
+                <p class="product-category">{{ product.categoria_nombre }}</p>
+                <h3>{{ product.nombre }}</h3>
+              </div>
+              <p class="product-price">{{ product.precio | currency:'USD':'symbol':'1.2-2' }}</p>
+            </div>
+            @if (product.descripcion) {
+              <p class="product-description">{{ product.descripcion }}</p>
+            }
+            <a class="product-detail-link" [routerLink]="['/producto', product.id]">
+              Ver detalles <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+        }
+      </div>
+    }
+  </section>
+
+  <section class="brand-note" id="marca" aria-labelledby="brand-title">
+    <p class="eyebrow">MENOS, PERO MEJOR</p>
+    <h2 id="brand-title">Una mirada atemporal.<br /><em>Hecha para ser tuya.</em></h2>
+    <p>ELENVAR reúne la calma de lo natural con líneas contemporáneas. Ropa unisex para combinar, repetir y hacer propia.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <a class="brand footer-brand" href="#" aria-label="ELENVAR, volver al inicio">
+    <span class="brand-name">ELENVAR</span>
+    <span class="brand-descriptor">CONTEMPORARY CLOTHING</span>
+  </a>
+  <p>Elegancia que trasciende el tiempo.</p>
+  <span>© 2026 ELENVAR</span>
+  <a class="admin-footer-link" routerLink="/admin">Administración</a>
+</footer>

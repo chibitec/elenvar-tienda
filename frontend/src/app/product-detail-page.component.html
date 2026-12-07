@@ -1,0 +1,74 @@
+<header class="detail-header">
+  <a class="brand" routerLink="/" aria-label="ELENVAR, inicio">
+    <span class="brand-name">ELENVAR</span>
+    <span class="brand-descriptor">CONTEMPORARY CLOTHING</span>
+  </a>
+  <a class="back-link" routerLink="/">
+    <span aria-hidden="true">←</span> Volver a la colección
+  </a>
+  <a class="detail-cart-link" routerLink="/carrito" aria-label="Abrir carrito">
+    Carrito <span>{{ cart.itemCount() }}</span>
+  </a>
+</header>
+
+<main class="detail-page">
+  @if (loading()) {
+    <div class="detail-message" role="status">
+      <span class="loader" aria-hidden="true"></span>
+      <p>Cargando la prenda…</p>
+    </div>
+  } @else if (errorMessage()) {
+    <div class="detail-message error-state" role="alert">
+      <p class="eyebrow">COLECCIÓN ELENVAR</p>
+      <h1>{{ errorMessage() }}</h1>
+      <a class="return-button" routerLink="/">Volver a explorar</a>
+    </div>
+  } @else if (product(); as item) {
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a routerLink="/">Colección</a>
+      <span aria-hidden="true">/</span>
+      <span>{{ item.categoria_nombre }}</span>
+    </nav>
+
+    <section class="product-detail" aria-labelledby="product-title">
+      <div class="detail-image-wrap">
+        <img [src]="item.imagen_url || ''" [alt]="item.nombre" (error)="onImageError($event)" />
+        <span class="image-mark">ELENVAR · CONTEMPORARY CLOTHING</span>
+      </div>
+
+      <div class="product-copy">
+        <p class="eyebrow">{{ item.categoria_nombre }}</p>
+        <h1 id="product-title">{{ item.nombre }}</h1>
+        <p class="detail-price">{{ item.precio | currency:'USD':'symbol':'1.2-2' }} <span>USD</span></p>
+        <div class="copy-rule"></div>
+        <p class="detail-description">
+          {{ item.descripcion || 'Una pieza esencial de líneas limpias, pensada para acompañarte temporada tras temporada.' }}
+        </p>
+
+        <dl class="product-specs">
+          @if (item.color) {
+            <div><dt>Color</dt><dd>{{ item.color }}</dd></div>
+          }
+          @if (item.talla) {
+            <div><dt>Talla de referencia</dt><dd>{{ item.talla }}</dd></div>
+          }
+          <div><dt>Categoría</dt><dd>{{ item.categoria_nombre }}</dd></div>
+        </dl>
+
+        <button class="return-button add-cart-button" type="button" (click)="addToCart(item)">
+          Agregar al carrito <span aria-hidden="true">＋</span>
+        </button>
+        @if (addedNotice()) {
+          <p class="detail-note" role="status">{{ addedNotice() }} <a routerLink="/carrito">Ver carrito</a></p>
+        }
+        <a class="continue-link" routerLink="/">Seguir explorando <span aria-hidden="true">↗</span></a>
+        <p class="detail-note">Diseño contemporáneo · Estilo sin temporada</p>
+      </div>
+    </section>
+  }
+</main>
+
+<footer class="detail-footer">
+  <span class="footer-wordmark">ELENVAR</span>
+  <span>Elegancia que trasciende el tiempo.</span>
+</footer>

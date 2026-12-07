@@ -1,0 +1,39 @@
+{
+  "info": {
+    "name": "ELENVAR API",
+    "description": "Peticiones de verificación manual para la API local. Ejecutar primero GET Productos y GET Categorías para confirmar los datos iniciales.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api" },
+    { "key": "productoId", "value": "1" },
+    { "key": "categoriaId", "value": "1" },
+    { "key": "clienteId", "value": "1" },
+    { "key": "pedidoId", "value": "1" }
+  ],
+  "item": [
+    { "name": "Categorías", "item": [
+      { "name": "Listar categorías", "request": { "method": "GET", "url": "{{baseUrl}}/categorias" } },
+      { "name": "Consultar categoría", "request": { "method": "GET", "url": "{{baseUrl}}/categorias/{{categoriaId}}" } },
+      { "name": "Crear categoría", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Accesorios\",\n  \"descripcion\": \"Categoría temporal de prueba\"\n}" }, "url": "{{baseUrl}}/categorias" } }
+    ] },
+    { "name": "Productos", "item": [
+      { "name": "Listar productos", "request": { "method": "GET", "url": "{{baseUrl}}/productos" } },
+      { "name": "Buscar y filtrar productos", "request": { "method": "GET", "url": "{{baseUrl}}/productos?q=camisa&categoria_id={{categoriaId}}" } },
+      { "name": "Consultar producto", "request": { "method": "GET", "url": "{{baseUrl}}/productos/{{productoId}}" } },
+      { "name": "Crear producto", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Producto de prueba\",\n  \"descripcion\": \"Registro temporal para probar la API\",\n  \"precio\": 35,\n  \"imagen_url\": \"https://example.com/producto.jpg\",\n  \"categoria_id\": 1,\n  \"talla\": \"M\",\n  \"color\": \"Ivory\"\n}" }, "url": "{{baseUrl}}/productos" } }
+    ] },
+    { "name": "Clientes", "item": [
+      { "name": "Listar clientes", "request": { "method": "GET", "url": "{{baseUrl}}/clientes" } },
+      { "name": "Crear cliente", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Cliente de prueba\",\n  \"email\": \"cliente.prueba@example.com\",\n  \"telefono\": \"0990000000\",\n  \"direccion\": \"Quito, Ecuador\"\n}" }, "url": "{{baseUrl}}/clientes" } }
+    ] },
+    { "name": "Pedidos", "item": [
+      { "name": "Listar pedidos", "request": { "method": "GET", "url": "{{baseUrl}}/pedidos" } },
+      { "name": "Crear pedido", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"cliente_id\": 1,\n  \"detalle\": [\n    { \"producto_id\": 1, \"cantidad\": 2 }\n  ]\n}" }, "url": "{{baseUrl}}/pedidos" } },
+      { "name": "Consultar pedido", "request": { "method": "GET", "url": "{{baseUrl}}/pedidos/{{pedidoId}}" } },
+      { "name": "Consultar detalle de pedido", "request": { "method": "GET", "url": "{{baseUrl}}/detalle-pedido/{{pedidoId}}" } },
+      { "name": "Cambiar estado", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"estado\": \"enviado\"\n}" }, "url": "{{baseUrl}}/pedidos/{{pedidoId}}/estado" } },
+      { "name": "Validar pedido sin detalle (espera 400)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"cliente_id\": 1,\n  \"detalle\": []\n}" }, "url": "{{baseUrl}}/pedidos" } }
+    ] }
+  ]
+}

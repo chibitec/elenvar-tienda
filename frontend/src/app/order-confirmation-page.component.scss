@@ -1,0 +1,29 @@
+:host { --forest: #20251f; --moss: #747d63; --ivory: #f1eee6; display: block; min-height: 100vh; color: var(--forest); background: var(--ivory); }
+.simple-header, .flow-footer { min-height: 88px; padding: 1.5rem clamp(1.25rem, 5.6vw, 6rem); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { display: inline-flex; flex-direction: column; gap: 0.28rem; color: inherit; text-decoration: none; }
+.brand-name, .footer-wordmark { font-family: 'Bodoni Moda', Georgia, serif; font-size: 1.45rem; line-height: 1; letter-spacing: 0.2em; }
+.brand-descriptor { font-size: 0.5rem; letter-spacing: 0.22em; }
+.header-link { color: var(--forest); font-size: 0.72rem; text-decoration: none; }
+.confirmation-page { width: min(960px, 100%); min-height: calc(100vh - 218px); margin: 0 auto; padding: 4rem 1.25rem 6rem; display: grid; place-items: start center; }
+.confirmation-card { width: min(100%, 620px); padding: clamp(1.5rem, 5vw, 3.5rem); border: 1px solid #d3cfc4; text-align: center; }
+.eyebrow { margin: 0 0 1rem; color: var(--moss); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.18em; }
+.confirmation-mark { width: 3.2rem; height: 3.2rem; margin: 0 auto 1.4rem; display: grid; place-items: center; border: 1px solid var(--moss); border-radius: 50%; color: var(--moss); font-size: 1.3rem; }
+h1 { margin: 0 auto 1rem; font-family: 'Bodoni Moda', Georgia, serif; font-size: clamp(2.3rem, 5vw, 3.8rem); font-weight: 400; line-height: 1.08; }
+.confirmation-copy { max-width: 30rem; margin: 0 auto 1.4rem; color: #686b62; font-size: 0.75rem; line-height: 1.8; }
+.order-number { margin: 0 0 1.5rem; font-size: 0.78rem; }
+.order-number strong { font-weight: 600; }
+.order-lines { border-top: 1px solid #d3cfc4; text-align: left; }
+.order-line, .order-total { display: flex; justify-content: space-between; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid #dedad0; font-size: 0.72rem; }
+.order-line strong { font-weight: 500; white-space: nowrap; }
+.order-total { margin-bottom: 1.5rem; border-bottom: 0; font-size: 0.82rem; }
+.order-total strong { font-weight: 600; }
+.primary-link { min-height: 2.9rem; padding: 0.9rem 1rem; display: flex; align-items: center; justify-content: space-between; color: var(--ivory); background: var(--forest); font-size: 0.68rem; text-align: left; text-decoration: none; }
+.primary-link:hover { background: var(--moss); }
+.confirmation-message { min-height: 55vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #686b62; }
+.confirmation-message h1 { max-width: 40rem; color: var(--forest); }
+.error-state h1 { color: #8a3d32; font-size: clamp(2rem, 4vw, 3rem); }
+.loader { width: 1.5rem; height: 1.5rem; margin-bottom: 1rem; border: 1px solid #c4c0b5; border-top-color: var(--forest); border-radius: 50%; animation: spin 700ms linear infinite; }
+.flow-footer { min-height: 130px; color: var(--ivory); background: var(--forest); }
+.flow-footer > span:last-child { color: #d0cec5; font-size: 0.68rem; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 620px) { .confirmation-page { padding-top: 2rem; } .flow-footer { align-items: start; flex-direction: column; } }

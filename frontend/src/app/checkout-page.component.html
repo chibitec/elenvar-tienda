@@ -1,0 +1,79 @@
+<header class="simple-header">
+  <a class="brand" routerLink="/" aria-label="ELENVAR, inicio">
+    <span class="brand-name">ELENVAR</span>
+    <span class="brand-descriptor">CONTEMPORARY CLOTHING</span>
+  </a>
+  <a class="header-link" routerLink="/carrito">← Volver al carrito</a>
+</header>
+
+<main class="flow-page">
+  <p class="eyebrow">ÚLTIMO PASO</p>
+  <h1>Finalizar pedido</h1>
+
+  @if (cart.items().length === 0) {
+    <section class="empty-checkout">
+      <p>No hay prendas en tu carrito todavía.</p>
+      <a class="primary-link" routerLink="/">Volver a la colección <span aria-hidden="true">↗</span></a>
+    </section>
+  } @else {
+    <div class="checkout-layout">
+      <form class="checkout-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <p class="eyebrow">DATOS DE CONTACTO Y ENTREGA</p>
+        <label class="form-field">
+          <span>Nombre completo</span>
+          <input type="text" formControlName="nombre" autocomplete="name" />
+          @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
+            <small>Escribe tu nombre (al menos 2 caracteres).</small>
+          }
+        </label>
+        <label class="form-field">
+          <span>Correo electrónico</span>
+          <input type="email" formControlName="email" autocomplete="email" />
+          @if (form.controls.email.touched && form.controls.email.invalid) {
+            <small>Escribe un correo electrónico válido.</small>
+          }
+        </label>
+        <label class="form-field">
+          <span>Teléfono</span>
+          <input type="tel" formControlName="telefono" autocomplete="tel" />
+          @if (form.controls.telefono.touched && form.controls.telefono.invalid) {
+            <small>Escribe un teléfono válido de al menos 7 caracteres.</small>
+          }
+        </label>
+        <label class="form-field">
+          <span>Dirección de entrega</span>
+          <textarea rows="3" formControlName="direccion" autocomplete="street-address"></textarea>
+          @if (form.controls.direccion.touched && form.controls.direccion.invalid) {
+            <small>Escribe una dirección de al menos 6 caracteres.</small>
+          }
+        </label>
+
+        @if (errorMessage()) {
+          <p class="checkout-error" role="alert">{{ errorMessage() }}</p>
+        }
+
+        <p class="payment-note">Este paso registra tu pedido. No se realiza ningún cobro en línea.</p>
+        <button class="primary-button" type="submit" [disabled]="submitting()">
+          @if (submitting()) { Registrando… } @else { Confirmar pedido }
+          <span aria-hidden="true">↗</span>
+        </button>
+      </form>
+
+      <aside class="checkout-summary" aria-label="Resumen de compra">
+        <p class="eyebrow">RESUMEN DE TU COMPRA</p>
+        @for (item of cart.items(); track item.product.id) {
+          <div class="summary-item">
+            <span>{{ item.quantity }} × {{ item.product.nombre }}</span>
+            <strong>{{ lineTotal(item) | currency:'USD':'symbol':'1.2-2' }}</strong>
+          </div>
+        }
+        <div class="summary-total"><span>Total</span><strong>{{ cart.subtotal() | currency:'USD':'symbol':'1.2-2' }}</strong></div>
+      </aside>
+    </div>
+  }
+</main>
+
+<footer class="flow-footer">
+  <span class="footer-wordmark">ELENVAR</span>
+  <span>Elegancia que trasciende el tiempo.</span>
+</footer>

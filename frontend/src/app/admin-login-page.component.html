@@ -1,0 +1,33 @@
+<main class="login-page">
+  <a class="brand" routerLink="/" aria-label="ELENVAR, volver a la tienda">
+    <span class="brand-name">ELENVAR</span>
+    <span class="brand-descriptor">CONTEMPORARY CLOTHING</span>
+  </a>
+
+  <section class="login-card" aria-labelledby="login-title">
+    <p class="eyebrow">ACCESO RESTRINGIDO</p>
+    <h1 id="login-title">Administración</h1>
+    <p class="login-copy">Inicia sesión para gestionar el catálogo y revisar los pedidos.</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <label class="login-field">
+        <span>Usuario</span>
+        <input type="text" formControlName="username" autocomplete="username" required />
+        @if (form.controls.username.touched && form.controls.username.invalid) { <small>Ingresa tu usuario.</small> }
+      </label>
+      <label class="login-field">
+        <span>Contraseña</span>
+        <input type="password" formControlName="password" autocomplete="current-password" required />
+        @if (form.controls.password.touched && form.controls.password.invalid) { <small>Ingresa tu contraseña.</small> }
+      </label>
+      @if (errorMessage()) { <p class="login-error" role="alert">{{ errorMessage() }}</p> }
+      <button class="login-button" type="submit" [disabled]="submitting()">
+        @if (submitting()) { Verificando… } @else { Iniciar sesión }
+        <span aria-hidden="true">↗</span>
+      </button>
+    </form>
+    <a class="back-link" routerLink="/">← Volver a la tienda</a>
+  </section>
+
+  <footer>ELENVAR · CONTEMPORARY CLOTHING</footer>
+</main>

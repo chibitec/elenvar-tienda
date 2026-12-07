@@ -1,0 +1,65 @@
+<header class="simple-header">
+  <a class="brand" routerLink="/" aria-label="ELENVAR, inicio">
+    <span class="brand-name">ELENVAR</span>
+    <span class="brand-descriptor">CONTEMPORARY CLOTHING</span>
+  </a>
+  <a class="header-link" routerLink="/">Seguir explorando</a>
+</header>
+
+<main class="flow-page">
+  <p class="eyebrow">TU SELECCIÓN · {{ cart.itemCount() }} PRENDAS</p>
+  <h1>El carrito</h1>
+
+  @if (cart.items().length === 0) {
+    <section class="empty-cart" aria-live="polite">
+      <p>Tu carrito está esperando una pieza especial.</p>
+      <a class="primary-link" routerLink="/">Explorar la colección <span aria-hidden="true">↗</span></a>
+    </section>
+  } @else {
+    <div class="cart-layout">
+      <section class="cart-lines" aria-label="Productos del carrito">
+        @for (item of cart.items(); track item.product.id) {
+          <article class="cart-line">
+            <img [src]="item.product.imagen_url || ''" [alt]="item.product.nombre" />
+            <div class="line-copy">
+              <p class="eyebrow">{{ item.product.categoria_nombre }}</p>
+              <h2>{{ item.product.nombre }}</h2>
+              <p class="line-price">{{ item.product.precio | currency:'USD':'symbol':'1.2-2' }}</p>
+              @if (item.product.color || item.product.talla) {
+                <p class="line-attributes">{{ item.product.color }}@if (item.product.color && item.product.talla) { · }{{ item.product.talla }}</p>
+              }
+            </div>
+            <label class="quantity-control">
+              <span>Cantidad</span>
+              <input
+                type="number"
+                min="1"
+                step="1"
+                [value]="item.quantity"
+                [attr.aria-label]="'Cantidad de ' + item.product.nombre"
+                (change)="setQuantity(item.product.id, $any($event.target).value)"
+              />
+            </label>
+            <p class="line-total">{{ lineTotal(item) | currency:'USD':'symbol':'1.2-2' }}</p>
+            <button class="remove-button" type="button" (click)="cart.remove(item.product.id)" [attr.aria-label]="'Quitar ' + item.product.nombre">
+              Quitar
+            </button>
+          </article>
+        }
+      </section>
+
+      <aside class="cart-summary" aria-label="Resumen del pedido">
+        <p class="eyebrow">RESUMEN</p>
+        <div class="summary-row"><span>Subtotal</span><strong>{{ cart.subtotal() | currency:'USD':'symbol':'1.2-2' }}</strong></div>
+        <p class="summary-note">El envío se coordinará al confirmar el pedido. No se realiza ningún cobro en línea.</p>
+        <a class="primary-link" routerLink="/checkout">Continuar al checkout <span aria-hidden="true">↗</span></a>
+        <button class="clear-button" type="button" (click)="cart.clear()">Vaciar carrito</button>
+      </aside>
+    </div>
+  }
+</main>
+
+<footer class="flow-footer">
+  <span class="footer-wordmark">ELENVAR</span>
+  <span>Elegancia que trasciende el tiempo.</span>
+</footer>

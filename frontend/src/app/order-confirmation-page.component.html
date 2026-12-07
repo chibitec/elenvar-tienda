@@ -1,0 +1,43 @@
+<header class="simple-header">
+  <a class="brand" routerLink="/" aria-label="ELENVAR, inicio">
+    <span class="brand-name">ELENVAR</span>
+    <span class="brand-descriptor">CONTEMPORARY CLOTHING</span>
+  </a>
+  <a class="header-link" routerLink="/">Volver a la tienda</a>
+</header>
+
+<main class="confirmation-page">
+  @if (loading()) {
+    <div class="confirmation-message" role="status"><span class="loader" aria-hidden="true"></span><p>Consultando tu pedido…</p></div>
+  } @else if (errorMessage()) {
+    <section class="confirmation-message error-state" role="alert">
+      <p class="eyebrow">ELENVAR · PEDIDOS</p>
+      <h1>{{ errorMessage() }}</h1>
+      <a class="primary-link" routerLink="/">Volver a la colección <span aria-hidden="true">↗</span></a>
+    </section>
+  } @else if (order(); as savedOrder) {
+    <section class="confirmation-card" aria-labelledby="confirmation-title">
+      <p class="eyebrow">PEDIDO REGISTRADO</p>
+      <div class="confirmation-mark" aria-hidden="true">✓</div>
+      <h1 id="confirmation-title">Gracias por elegir ELENVAR.</h1>
+      <p class="confirmation-copy">Tu pedido quedó registrado correctamente. Este sitio no procesa pagos en línea; nos pondremos en contacto para coordinar la entrega.</p>
+      <p class="order-number">Pedido <strong>#{{ savedOrder.id }}</strong></p>
+
+      <div class="order-lines" aria-label="Detalle de la compra">
+        @for (line of lines(); track line.producto_id) {
+          <div class="order-line">
+            <span>{{ line.cantidad }} × {{ line.producto_nombre }}</span>
+            <strong>{{ lineTotal(line) | currency:'USD':'symbol':'1.2-2' }}</strong>
+          </div>
+        }
+      </div>
+      <div class="order-total"><span>Total del pedido</span><strong>{{ savedOrder.total | currency:'USD':'symbol':'1.2-2' }}</strong></div>
+      <a class="primary-link" routerLink="/">Seguir explorando <span aria-hidden="true">↗</span></a>
+    </section>
+  }
+</main>
+
+<footer class="flow-footer">
+  <span class="footer-wordmark">ELENVAR</span>
+  <span>Elegancia que trasciende el tiempo.</span>
+</footer>

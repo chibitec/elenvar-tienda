@@ -1,0 +1,118 @@
+<header class="admin-header">
+  <a class="brand" routerLink="/" aria-label="ELENVAR, ir a la tienda">
+    <span class="brand-name">ELENVAR</span>
+    <span class="brand-descriptor">ADMINISTRACIÓN</span>
+  </a>
+  <a class="store-link" routerLink="/">Ver tienda ↗</a>
+</header>
+
+<main class="admin-page">
+  <div class="admin-title-row">
+    <div><p class="eyebrow">PANEL DE CONTROL</p><h1>Administración</h1></div>
+    <div class="title-actions"><button class="refresh-button" type="button" (click)="refresh()">Actualizar datos</button><button class="logout-button" type="button" (click)="logout()">Cerrar sesión</button></div>
+  </div>
+
+  <nav class="admin-tabs" aria-label="Secciones administrativas">
+    <button type="button" [class.active]="section() === 'productos'" [attr.aria-pressed]="section() === 'productos'" (click)="selectSection('productos')">Productos</button>
+    <button type="button" [class.active]="section() === 'categorias'" [attr.aria-pressed]="section() === 'categorias'" (click)="selectSection('categorias')">Categorías</button>
+    <button type="button" [class.active]="section() === 'pedidos'" [attr.aria-pressed]="section() === 'pedidos'" (click)="selectSection('pedidos')">Pedidos</button>
+  </nav>
+
+  @if (message()) { <p class="admin-notice" role="status">{{ message() }}</p> }
+  @if (errorMessage()) { <p class="admin-error" role="alert">{{ errorMessage() }}</p> }
+  @if (loading()) {
+    <div class="admin-loading" role="status">Cargando información…</div>
+  } @else {
+    @switch (section()) {
+      @case ('productos') {
+        <section class="admin-content" aria-labelledby="products-heading">
+          <div class="content-heading"><div><p class="eyebrow">CATÁLOGO</p><h2 id="products-heading">Productos</h2></div><span>{{ products().length }} registros</span></div>
+          <div class="management-layout">
+            <form class="admin-form" [formGroup]="productForm" (ngSubmit)="saveProduct()" novalidate>
+              <p class="eyebrow">{{ editingProductId() ? 'EDITAR PRODUCTO' : 'NUEVO PRODUCTO' }}</p>
+              <label>Nombre<input type="text" formControlName="nombre" /></label>
+              @if (productForm.controls.nombre.touched && productForm.controls.nombre.invalid) { <small>Escribe un nombre de producto.</small> }
+              <label>Descripción<textarea rows="3" formControlName="descripcion"></textarea></label>
+              <div class="form-pair">
+                <label>Precio USD<input type="number" min="0.01" step="0.01" formControlName="precio" /></label>
+                <label>Categoría
+                  <select formControlName="categoria_id">
+                    <option [ngValue]="0" disabled>Seleccionar</option>
+                    @for (category of categories(); track category.id) { <option [ngValue]="category.id">{{ category.nombre }}</option> }
+                  </select>
+                </label>
+              </div>
+              <label>URL de imagen<input type="url" formControlName="imagen_url" /></label>
+              <div class="form-pair"><label>Talla<input type="text" formControlName="talla" /></label><label>Color<input type="text" formControlName="color" /></label></div>
+              <button class="primary-button" type="submit" [disabled]="saving()">{{ saving() ? 'Guardando…' : (editingProductId() ? 'Guardar cambios' : 'Crear producto') }}</button>
+              @if (editingProductId()) { <button class="secondary-button" type="button" (click)="cancelProductEdit()">Cancelar edición</button> }
+            </form>
+
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Prenda</th><th>Categoría</th><th>Precio</th><th>Acciones</th></tr></thead>
+                <tbody>
+                  @for (product of products(); track product.id) {
+                    <tr>
+                      <td><strong>{{ product.nombre }}</strong><small>#{{ product.id }}</small></td>
+                      <td>{{ product.categoria_nombre }}</td>
+                      <td>{{ product.precio | currency:'USD':'symbol':'1.2-2' }}</td>
+                      <td class="row-actions"><button type="button" (click)="editProduct(product)">Editar</button><button type="button" class="danger-action" (click)="deleteProduct(product)">Eliminar</button></td>
+                    </tr>
+                  } @empty { <tr><td colspan="4">Todavía no hay productos.</td></tr> }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      }
+
+      @case ('categorias') {
+        <section class="admin-content" aria-labelledby="categories-heading">
+          <div class="content-heading"><div><p class="eyebrow">ORGANIZACIÓN</p><h2 id="categories-heading">Categorías</h2></div><span>{{ categories().length }} registros</span></div>
+          <div class="management-layout category-layout">
+            <form class="admin-form" [formGroup]="categoryForm" (ngSubmit)="saveCategory()" novalidate>
+              <p class="eyebrow">{{ editingCategoryId() ? 'EDITAR CATEGORÍA' : 'NUEVA CATEGORÍA' }}</p>
+              <label>Nombre<input type="text" formControlName="nombre" /></label>
+              @if (categoryForm.controls.nombre.touched && categoryForm.controls.nombre.invalid) { <small>Escribe un nombre.</small> }
+              <label>Descripción<textarea rows="3" formControlName="descripcion"></textarea></label>
+              <button class="primary-button" type="submit" [disabled]="saving()">{{ saving() ? 'Guardando…' : (editingCategoryId() ? 'Guardar cambios' : 'Crear categoría') }}</button>
+              @if (editingCategoryId()) { <button class="secondary-button" type="button" (click)="cancelCategoryEdit()">Cancelar edición</button> }
+            </form>
+            <div class="category-list">
+              @for (category of categories(); track category.id) {
+                <article class="category-row"><div><h3>{{ category.nombre }}</h3><p>{{ category.descripcion || 'Sin descripción' }}</p></div><div class="row-actions"><button type="button" (click)="editCategory(category)">Editar</button><button type="button" class="danger-action" (click)="deleteCategory(category)">Eliminar</button></div></article>
+              } @empty { <p>Todavía no hay categorías.</p> }
+            </div>
+          </div>
+        </section>
+      }
+
+      @case ('pedidos') {
+        <section class="admin-content" aria-labelledby="orders-heading">
+          <div class="content-heading"><div><p class="eyebrow">VENTAS</p><h2 id="orders-heading">Pedidos</h2></div><span>{{ orders().length }} registros</span></div>
+          <div class="table-wrap">
+            <table class="orders-table">
+              <thead><tr><th>Pedido</th><th>Cliente</th><th>Fecha</th><th>Total</th><th>Estado</th><th>Detalle</th></tr></thead>
+              <tbody>
+                @for (order of orders(); track order.id) {
+                  <tr>
+                    <td>#{{ order.id }}</td><td>{{ order.cliente_nombre }}<small>{{ order.cliente_email }}</small></td>
+                    <td>{{ order.fecha | date:'dd/MM/yyyy' }}</td><td>{{ order.total | currency:'USD':'symbol':'1.2-2' }}</td>
+                    <td><div class="state-control"><select [value]="orderState(order)" (change)="setOrderState(order.id, $any($event.target).value)"><option value="pendiente">Pendiente</option><option value="enviado">Enviado</option><option value="entregado">Entregado</option></select><button type="button" (click)="saveOrderState(order)">Guardar</button></div></td>
+                    <td><button type="button" class="detail-action" (click)="toggleOrder(order)">{{ expandedOrderId() === order.id ? 'Cerrar' : 'Ver detalle' }}</button></td>
+                  </tr>
+                  @if (expandedOrderId() === order.id) {
+                    <tr class="detail-row"><td colspan="6"><div class="order-detail-list"><strong>Detalle del pedido</strong>@for (line of orderLines(); track line.id ?? line.producto_id) { <span>{{ line.cantidad }} × {{ line.producto_nombre }} — {{ line.precio_unitario | currency:'USD':'symbol':'1.2-2' }}</span> } @if (orderLines().length === 0) { <span>Este pedido no tiene líneas.</span> }</div></td></tr>
+                  }
+                } @empty { <tr><td colspan="6">Todavía no hay pedidos registrados.</td></tr> }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+    }
+  }
+</main>
+
+<footer class="admin-footer"><span class="footer-wordmark">ELENVAR</span><span>Panel administrativo · Sin autenticación</span></footer>

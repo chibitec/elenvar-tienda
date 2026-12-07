@@ -1,0 +1,69 @@
+:host {
+  --forest: #20251f;
+  --moss: #747d63;
+  --ivory: #f1eee6;
+  display: block;
+  min-height: 100vh;
+  color: var(--forest);
+  background: var(--ivory);
+}
+
+.simple-header,
+.flow-footer {
+  min-height: 88px;
+  padding: 1.5rem clamp(1.25rem, 5.6vw, 6rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand { display: inline-flex; flex-direction: column; gap: 0.28rem; color: inherit; text-decoration: none; }
+.brand-name, .footer-wordmark { font-family: 'Bodoni Moda', Georgia, serif; font-size: 1.45rem; line-height: 1; letter-spacing: 0.2em; }
+.brand-descriptor { font-size: 0.5rem; letter-spacing: 0.22em; }
+.header-link, .continue-link { color: var(--forest); font-size: 0.72rem; text-decoration: none; }
+.header-link:hover, .continue-link:hover { color: var(--moss); }
+
+.flow-page { width: min(1280px, 100%); min-height: calc(100vh - 218px); margin: 0 auto; padding: 3.5rem clamp(1.25rem, 5.6vw, 6rem) 6rem; }
+.eyebrow { margin: 0 0 0.8rem; color: var(--moss); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.18em; }
+h1 { margin: 0 0 2.5rem; font-family: 'Bodoni Moda', Georgia, serif; font-size: clamp(2.8rem, 5vw, 4.7rem); font-weight: 400; letter-spacing: -0.04em; }
+.cart-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 320px); align-items: start; gap: clamp(2rem, 6vw, 5.5rem); }
+.cart-lines { border-top: 1px solid #d3cfc4; }
+.cart-line { display: grid; grid-template-columns: 104px minmax(0, 1fr) 100px 90px 54px; align-items: center; gap: 1.25rem; padding: 1.25rem 0; border-bottom: 1px solid #d3cfc4; }
+.cart-line img { width: 104px; aspect-ratio: 0.78; object-fit: cover; background: #e8e4dc; }
+.line-copy .eyebrow { margin-bottom: 0.4rem; text-transform: uppercase; }
+.line-copy h2 { margin: 0 0 0.45rem; font-family: 'Bodoni Moda', Georgia, serif; font-size: 1.18rem; font-weight: 500; }
+.line-price, .line-attributes { margin: 0; color: #686b62; font-size: 0.72rem; }
+.line-attributes { margin-top: 0.35rem; }
+.quantity-control { display: grid; gap: 0.4rem; color: #686b62; font-size: 0.62rem; }
+.quantity-control input { width: 4.2rem; min-height: 2.35rem; border: 1px solid #c9c5b9; padding: 0.35rem; color: var(--forest); background: transparent; }
+.line-total { margin: 0; white-space: nowrap; font-size: 0.75rem; }
+.remove-button, .clear-button { border: 0; padding: 0.35rem 0; color: #686b62; background: transparent; font: inherit; font-size: 0.65rem; text-decoration: underline; text-underline-offset: 0.25rem; cursor: pointer; }
+.remove-button:hover, .clear-button:hover { color: var(--forest); }
+.cart-summary { position: sticky; top: 1.5rem; padding: 1.4rem; border: 1px solid #d3cfc4; }
+.cart-summary .eyebrow { margin-bottom: 1.2rem; }
+.summary-row { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.75rem; }
+.summary-row strong { font-weight: 500; }
+.summary-note { margin: 1.2rem 0; color: #686b62; font-size: 0.68rem; line-height: 1.7; }
+.primary-link { min-height: 2.9rem; padding: 0.9rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: var(--ivory); background: var(--forest); font-size: 0.68rem; text-decoration: none; }
+.primary-link:hover { background: var(--moss); }
+.clear-button { width: 100%; margin-top: 1rem; }
+.empty-cart { padding: 3rem 0; border-top: 1px solid #d3cfc4; }
+.empty-cart > p { margin-bottom: 1.5rem; color: #686b62; font-size: 0.85rem; }
+.flow-footer { min-height: 130px; color: var(--ivory); background: var(--forest); }
+.flow-footer > span:last-child { color: #d0cec5; font-size: 0.68rem; }
+
+@media (max-width: 900px) {
+  .cart-layout { grid-template-columns: 1fr; }
+  .cart-summary { position: static; width: min(100%, 34rem); }
+}
+
+@media (max-width: 620px) {
+  .flow-page { padding-top: 2rem; }
+  .cart-line { grid-template-columns: 76px minmax(0, 1fr) 64px; gap: 0.8rem; }
+  .cart-line img { width: 76px; }
+  .quantity-control { grid-column: 2; }
+  .line-total { grid-column: 3; grid-row: 2; }
+  .remove-button { grid-column: 3; grid-row: 1; justify-self: end; }
+  .flow-footer { align-items: start; flex-direction: column; }
+}
